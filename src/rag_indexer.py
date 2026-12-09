@@ -161,3 +161,4 @@ if __name__ == "__main__":
 #Todo: eliminar_por_ids
 #Todo: buscar_similares
 #Todo: reiniciar
+#Todo: Agregar ejemplos de lectura de otro tipo de archivos
