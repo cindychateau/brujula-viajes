@@ -140,7 +140,7 @@ if __name__ == "__main__":
         description="Indexa el corpus de Brújula en Chroma"
     )
 
-    parser.add_argument("--inspeccionar", help="Listas todos los chunks guardados")
+    parser.add_argument("--inspeccionar", action="store_true", help="Listas todos los chunks guardados")
 
     opciones = parser.parse_args() #identificar las opciones que agregamos en terminal. python3 -m src.rag_indexer --inspeccionar
 
