@@ -37,5 +37,5 @@ def filtrar_documentos(documentos):
         if patrones:
             descartados.append((doc, patrones))
         else:
-            seguro.append(doc)
+            seguros.append(doc)
     return seguros, descartados
