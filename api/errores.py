@@ -48,3 +48,20 @@ async def consulta_bloqueada(request, exc: IntentoDeInyeccionError):
     logger.warning("Consulta bloqueda por posible prompt inyection")
     return error(400, "consulta_bloqueada", str(exc))
 
+async def servicio_no_disponible(request, exc: Exception):
+    #503: Service Unavailable. Falta indexar el corpus
+    codigo = "indice_no_disponible" if isinstance(exc, VectorStoreVacio) else "configuracion_incompleta"
+    logger.error("Servicio no disponible: ", exc)
+    return error(503, codigo, str(exc))
+
+async def error_interno(request, exc: Exception):
+    logger.exception(f"Error interno {request.method} {request.url.path}")
+    return error(500, "error_interno", "Ocurrió un error inesperado. Comunícate con tu proveedor")
+
+def registrar(app) -> None:
+    app.add_exception_handler(StarletteHTTPException, error_http)
+    app.add_exception_handler(RequestValidationError, entrada_invalida)
+    app.add_exception_handler(IntentoDeInyeccionError, consulta_bloqueada)
+    app.add_exception_handler(VectorStoreVacio, servicio_no_disponible)
+    app.add_exception_handler(ConfiguracionError, servicio_no_disponible)
+    app.add_exception_handler(Exception, error_interno)
